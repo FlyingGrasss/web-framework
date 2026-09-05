@@ -1,0 +1,14 @@
+{
+  "name": "web-framework-rules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable agent rules, skills, and tools for modern Next.js full-stack applications.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "apply:preset": "node tools/apply-preset.mjs",
+    "test": "node --test tools/*.test.mjs"
+  }
+}
