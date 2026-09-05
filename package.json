@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Reusable agent rules, skills, and tools for modern Next.js full-stack applications.",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },

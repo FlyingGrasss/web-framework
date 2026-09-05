@@ -68,6 +68,10 @@ pnpm test
 
 The installer uses only Node.js standard-library modules.
 
+## License
+
+Licensed under the [MIT License](LICENSE).
+
 ## Repository Layout
 
 ```text
@@ -77,5 +81,6 @@ The installer uses only Node.js standard-library modules.
 ├── presets/nextjs-fullstack/    # Installable AGENTS.md
 ├── tools/                       # Safe installer and tests
 ├── AGENTS.md                    # Rules for maintaining this repository
+├── LICENSE                      # MIT license
 └── package.json
 ```
