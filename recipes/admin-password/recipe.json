@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/recipe.schema.json",
+  "name": "admin-password",
+  "status": "reference",
+  "description": "Constrained single-operator administration with scrypt, signed sessions, CSRF/origin checks, and shared rate limiting.",
+  "skills": ["auth-admin", "api-hardening"],
+  "packages": ["@upstash/ratelimit", "@upstash/redis"],
+  "environment": ["ADMIN_PASSWORD_HASH", "ADMIN_SESSION_SECRET", "ADMIN_CSRF_SECRET", "ADMIN_ORIGIN", "ADMIN_SESSION_VERSION", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+  "files": [
+    "files/lib/admin-auth/password.ts",
+    "files/lib/admin-auth/session.ts",
+    "files/lib/admin-auth/csrf.ts",
+    "files/lib/admin-auth/origin.ts",
+    "files/tools/generate-admin-password-hash.mjs"
+  ],
+  "conflicts": ["admin-authjs-prisma"],
+  "limitations": [
+    "Single shared operator identity without per-person attribution, MFA, or recovery.",
+    "Stateless sessions require short expiry and global secret/version rotation for revocation."
+  ]
+}

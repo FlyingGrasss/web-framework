@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/recipe.schema.json",
+  "name": "api-foundation",
+  "status": "foundation",
+  "description": "Stable public errors, request IDs, bounded JSON parsing, and explicit rate-limiter ports.",
+  "skills": ["api-hardening", "observability-design"],
+  "packages": [],
+  "environment": [],
+  "files": [
+    "files/lib/api/errors.ts",
+    "files/lib/api/request-id.ts",
+    "files/lib/api/json.ts",
+    "files/lib/api/rate-limit.ts"
+  ],
+  "conflicts": [],
+  "limitations": [
+    "Does not provide authentication or resource authorization.",
+    "Does not choose endpoint-specific limits or idempotency policy."
+  ]
+}

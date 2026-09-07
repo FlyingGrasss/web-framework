@@ -15,9 +15,9 @@ function fail(message) {
 function printUsage() {
   console.log(`Usage: pnpm run apply:preset -- <target-project> [--force]
 
-Copies the Next.js AGENTS.md preset and bundled project skills into an
-existing pnpm project. Existing managed paths are preserved unless --force
-is provided. Unrelated skills are never removed.`);
+Copies the Next.js AGENTS.md preset, design reference, and bundled project
+skills into an existing pnpm project. Existing managed paths are preserved
+unless --force is provided. Unrelated skills are never removed.`);
 }
 
 async function pathExists(filePath) {
@@ -99,6 +99,11 @@ async function main() {
       label: "project rules",
       source: path.join(repositoryRoot, "presets", "nextjs-fullstack", "AGENTS.md"),
       destination: path.join(targetRoot, "AGENTS.md"),
+    },
+    {
+      label: "minimal-white design reference",
+      source: path.join(repositoryRoot, "docs", "design-system.md"),
+      destination: path.join(targetRoot, ".agents", "web-framework", "design-system.md"),
     },
     ...skillEntries.map((entry) => ({
       label: `skill ${entry.name}`,

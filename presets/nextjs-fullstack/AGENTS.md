@@ -18,6 +18,13 @@ Before changing framework-dependent code:
 
 Do not rely on remembered Next.js APIs when local documentation is available.
 
+## Plan Before Implementation
+
+- Load the `delivery-planning` skill for new projects, features, cross-cutting work, or unclear boundaries.
+- Keep planning proportional: micro fixes need only stated intent; local changes need a short file/behavior/validation list; cross-cutting and high-risk work need explicit boundaries, failure states, tests, rollout, and rollback.
+- Treat authentication, schema changes, sensitive caching, public APIs, external effects, deployment, cost, and destructive operations as high-risk planning triggers.
+- Do not create ceremonial plans that merely restate the request.
+
 ## Package Manager
 
 Use `pnpm` exclusively. Never use `npm`, `yarn`, or their lockfiles.
@@ -102,10 +109,19 @@ Caching is expected, but every cache must have a documented owner, data classifi
 - Decide and document fail-open versus fail-closed behavior for Redis outages per endpoint.
 - Keep Upstash credentials server-only.
 
+## Administration Authentication
+
+- Select exactly one administration mode: full per-user Auth.js/Prisma accounts or a constrained password-only single operator.
+- Use full authentication when multiple people, attribution, roles, recovery, MFA, or individual revocation are required.
+- Password-only administration must use a memory-hard hash, distributed login limiting, short-lived signed HttpOnly session, exact-origin and CSRF checks, and explicit limitations; never compare a plaintext environment password.
+- Load the `auth-admin` skill and use recipes as version-reviewed references, not blind copy sources.
+
 ## UI and Design System
 
-- Use a minimalist, content-first visual language with consistent spacing, typography, radii, borders, focus states, and semantic colors.
-- Evaluate DaisyUI first for greenfield UI work. Adopt it only when it fits the desired design and installed Tailwind version; otherwise use an established project library or small accessible primitives. Do not mix component systems without a clear reason.
+- Use the repository-owned `minimal-white` design system and registry components by default; agents must not invent a replacement visual language per feature.
+- Use native HTML for simple controls, Base UI for complex accessible behavior, and Tailwind for project-owned styling.
+- Do not apply default shadcn or DaisyUI visual styling alongside this system. DaisyUI may be selected only as a separate rapid-prototyping mode for a project that deliberately opts out of the default design foundation.
+- Follow the concrete token, geometry, composition, and prohibited-pattern rules in `.agents/web-framework/design-system.md`.
 - Centralize design tokens rather than scattering arbitrary colors and dimensions.
 - Reuse existing components and variants before adding near-duplicates.
 - Ensure keyboard access, visible focus, semantic labels, adequate contrast, and reduced-motion behavior.
@@ -122,6 +138,16 @@ Caching is expected, but every cache must have a documented owner, data classifi
 - Edit small and medium existing entries in an in-place modal. Complex multi-pane editors, page builders, and long workflows may use a dedicated route when that is more accessible.
 - Dedicated editors must protect unsaved work and distinguish local, saved-draft, and published state.
 - Trap focus while a modal is open, restore focus when it closes, support Escape where safe, make the background inert, and prevent accidental duplicate submission.
+
+## Analytics and Observability
+
+- Define the product question and typed event contract before adding analytics.
+- Keep aggregate analytics, product events, operational observability, and durable audit history separate.
+- Never send secrets, authorization state, raw URLs/query strings, free-form form data, or unnecessary personal data to telemetry providers.
+- Provider integrations are inert when unconfigured. Autocapture, person profiles, tracing, profiling, and session replay are opt-in with explicit privacy, consent, sampling, retention, and cost decisions.
+- Use one-line structured server logs, opaque request IDs, source-side redaction, and stable public error codes by default.
+- Choose one global trace owner; do not initialize competing Sentry and OpenTelemetry providers accidentally.
+- Load `analytics-design` or `observability-design` for implementation details.
 
 ## Metadata and Discoverability
 

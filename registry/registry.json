@@ -1,0 +1,112 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "web-framework",
+  "homepage": "https://github.com/FlyingGrasss/web-framework",
+  "items": [
+    {
+      "name": "wf-cn",
+      "type": "registry:lib",
+      "description": "Class composition helper for Web Framework components.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "packages/ui/src/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/web-framework/cn.ts"
+        }
+      ]
+    },
+    {
+      "name": "wf-button",
+      "type": "registry:ui",
+      "description": "Compact minimal-white button and button-like link variants.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["wf-cn"],
+      "files": [
+        {
+          "path": "packages/ui/src/button.tsx",
+          "type": "registry:ui",
+          "target": "components/web-framework/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wf-field",
+      "type": "registry:ui",
+      "description": "Accessible field, input, textarea, and native select primitives.",
+      "registryDependencies": ["wf-cn"],
+      "files": [
+        {
+          "path": "packages/ui/src/field.tsx",
+          "type": "registry:ui",
+          "target": "components/web-framework/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wf-status-notice",
+      "type": "registry:ui",
+      "description": "Persistent semantic status and error notice.",
+      "registryDependencies": ["wf-cn"],
+      "files": [
+        {
+          "path": "packages/ui/src/status-notice.tsx",
+          "type": "registry:ui",
+          "target": "components/web-framework/status-notice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wf-dialog",
+      "type": "registry:ui",
+      "description": "Accessible Base UI dialog with the minimal-white visual contract.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["wf-button", "wf-cn"],
+      "files": [
+        {
+          "path": "packages/ui/src/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/web-framework/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wf-page-shell",
+      "type": "registry:ui",
+      "description": "Content-first page heading and action shell.",
+      "files": [
+        {
+          "path": "packages/ui/src/page-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/web-framework/page-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wf-login-card",
+      "type": "registry:block",
+      "description": "Shared authentication presentation for either supported admin mode.",
+      "files": [
+        {
+          "path": "packages/ui/src/login-card.tsx",
+          "type": "registry:block",
+          "target": "components/web-framework/login-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wf-admin-shell",
+      "type": "registry:block",
+      "description": "Responsive, compact administration shell with accessible mobile navigation.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["wf-cn"],
+      "files": [
+        {
+          "path": "packages/ui/src/admin-shell.tsx",
+          "type": "registry:block",
+          "target": "components/web-framework/admin-shell.tsx"
+        }
+      ]
+    }
+  ]
+}

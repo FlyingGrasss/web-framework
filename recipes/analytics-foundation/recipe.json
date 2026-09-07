@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/recipe.schema.json",
+  "name": "analytics-foundation",
+  "status": "foundation",
+  "description": "Typed, consent-aware product events with a development sink and provider boundary.",
+  "skills": ["analytics-design"],
+  "packages": [],
+  "environment": [],
+  "files": [
+    "files/lib/analytics/events.ts",
+    "files/lib/analytics/consent.ts",
+    "files/lib/analytics/development-sink.ts"
+  ],
+  "conflicts": [],
+  "limitations": [
+    "The development sink is not durable production delivery.",
+    "Provider consent, retention, identity, and legal policy remain application decisions."
+  ]
+}

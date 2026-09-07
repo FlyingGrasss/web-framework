@@ -6,10 +6,18 @@
   "description": "Reusable agent rules, skills, and tools for modern Next.js full-stack applications.",
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
   },
   "scripts": {
     "apply:preset": "node tools/apply-preset.mjs",
-    "test": "node --test tools/*.test.mjs"
+    "dev:showcase": "pnpm --filter @web-framework/showcase dev",
+    "test": "node --test tools/*.test.mjs recipes/admin-password/tests/*.test.ts tests/recipes/*.test.ts",
+    "typecheck:recipes": "tsc -p tsconfig.recipes.json",
+    "typecheck": "pnpm typecheck:recipes && pnpm --filter @web-framework/showcase typecheck",
+    "check": "pnpm test && pnpm typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "typescript": "^7.0.2"
   }
 }

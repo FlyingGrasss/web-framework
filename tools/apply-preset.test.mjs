@@ -50,10 +50,15 @@ test("installs rules and all bundled skills", async (context) => {
     path.join(target, ".agents", "skills", "cache-design", "SKILL.md"),
     "utf8",
   );
+  const designReference = await readFile(
+    path.join(target, ".agents", "web-framework", "design-system.md"),
+    "utf8",
+  );
 
   assert.match(stdout, /Applied nextjs-fullstack preset/);
   assert.match(rules, /Verify the Installed Stack First/);
   assert.match(cacheSkill, /name: cache-design/);
+  assert.match(designReference, /Minimal White Design System/);
 });
 
 test("preserves existing managed paths without force", async (context) => {

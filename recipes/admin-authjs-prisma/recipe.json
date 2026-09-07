@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/recipe.schema.json",
+  "name": "admin-authjs-prisma",
+  "status": "reference",
+  "description": "Per-user administration with Auth.js, Prisma, current account status, and database-backed authorization.",
+  "skills": ["auth-admin", "api-hardening", "prisma-supabase"],
+  "packages": ["next-auth", "@auth/prisma-adapter"],
+  "environment": ["AUTH_SECRET", "AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET", "DATABASE_URL", "DIRECT_URL"],
+  "files": [
+    "files/auth.ts",
+    "files/lib/auth/require-admin.ts",
+    "files/types/next-auth.d.ts",
+    "files/prisma/admin-account.prisma",
+    "files/app/api/auth/[...nextauth]/route.ts",
+    "files/app/admin/sign-in/actions.ts"
+  ],
+  "conflicts": ["admin-password"],
+  "limitations": [
+    "Version-sensitive reference that must be adapted to installed Auth.js and Prisma documentation.",
+    "Does not include MFA, provider provisioning policy, or a complete account-management UI."
+  ]
+}

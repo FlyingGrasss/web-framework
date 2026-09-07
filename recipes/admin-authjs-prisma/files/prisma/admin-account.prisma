@@ -1,0 +1,24 @@
+// Merge this fragment into the target schema after copying the exact Auth.js
+// adapter models from the installed adapter documentation. Add
+// `adminAccount AdminAccount?` to the adapter's User model.
+
+enum AdminRole {
+  ADMIN
+  OWNER
+}
+
+enum AdminAccountStatus {
+  ACTIVE
+  DISABLED
+}
+
+model AdminAccount {
+  userId    String             @id
+  role      AdminRole          @default(ADMIN)
+  status    AdminAccountStatus @default(ACTIVE)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}

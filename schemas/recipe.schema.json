@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FlyingGrasss/web-framework/schemas/recipe.schema.json",
+  "title": "Web Framework Recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "name", "status", "description", "skills", "packages", "environment", "files", "conflicts", "limitations"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "status": { "enum": ["foundation", "reference", "production-tested"] },
+    "description": { "type": "string", "minLength": 1 },
+    "skills": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "packages": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "environment": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" } },
+    "files": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "conflicts": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  }
+}

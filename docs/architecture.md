@@ -2,7 +2,7 @@
 
 ## Repository Shape
 
-The framework is intentionally a rules distribution, not a Next.js starter application.
+The framework distributes policy, maintained source, and explicit implementation references rather than one application to copy wholesale. `apps/showcase` is a pinned conformance consumer, not a production starter.
 
 ```mermaid
 flowchart TD
@@ -10,13 +10,21 @@ flowchart TD
     R --> S[Task-specific skills]
     R --> T[Safe installer]
     R --> D[Decision documentation]
-    P --> A[Target AGENTS.md]
+    R --> UI[Original UI package and registry]
+    R --> Recipes[Optional recipes]
+    UI --> Show[Runnable showcase]
+    Recipes --> Show
+    P --> A[Target AGENTS.md and design contract]
     S --> N[Next.js feature]
     S --> U[UI feature]
     S --> C[Cache design]
     S --> H[API hardening]
     S --> DB[Prisma and Supabase]
     S --> E[Content editor]
+    S --> Plan[Delivery planning]
+    S --> Auth[Admin auth]
+    S --> Analytics[Analytics]
+    S --> Obs[Observability]
 ```
 
 This avoids freezing a generated application at one framework version. The target application's installed packages and local documentation remain authoritative.

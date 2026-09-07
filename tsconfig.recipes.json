@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": [
+    "recipes/api-foundation/files/**/*.ts",
+    "recipes/analytics-foundation/files/**/*.ts",
+    "recipes/observability-foundation/files/**/*.ts",
+    "recipes/admin-password/files/lib/**/*.ts"
+  ]
+}

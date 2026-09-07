@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/recipe.schema.json",
+  "name": "observability-foundation",
+  "status": "foundation",
+  "description": "Provider-neutral structured logging, redaction, correlation context, and timing.",
+  "skills": ["observability-design"],
+  "packages": [],
+  "environment": ["TELEMETRY_SERVICE_NAME", "TELEMETRY_ENVIRONMENT", "TELEMETRY_RELEASE", "LOG_LEVEL"],
+  "files": [
+    "files/lib/observability/redact.ts",
+    "files/lib/observability/logger.ts",
+    "files/lib/observability/context.ts",
+    "files/lib/observability/timing.ts"
+  ],
+  "conflicts": [],
+  "limitations": [
+    "Writes one-line JSON to stdout/stderr and does not configure a vendor exporter.",
+    "Does not provide durable audit persistence or alert ownership."
+  ]
+}

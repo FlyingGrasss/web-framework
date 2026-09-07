@@ -13,6 +13,7 @@ The target must be an existing directory with a valid `package.json`. If `packag
 The installer adds:
 
 - `AGENTS.md` from `presets/nextjs-fullstack/AGENTS.md`
+- the minimal-white design contract under `.agents/web-framework/design-system.md`
 - each bundled skill under `.agents/skills/`
 
 It refuses to overwrite an existing `AGENTS.md` or a bundled skill with the same name. Review the collision and merge manually, or deliberately replace only managed paths:
@@ -22,6 +23,16 @@ pnpm run apply:preset -- ../path-to-app --force
 ```
 
 `--force` does not remove unrelated project skills.
+
+## Use Components and Recipes
+
+The policy installer does not silently add application dependencies or production code. Use:
+
+- `packages/ui/src/` and `registry/registry.json` for original UI source and registry metadata
+- `apps/showcase/` to inspect both administration modes and component states
+- `recipes/*/recipe.json` to review dependencies, environment variables, conflicts, files, status, and limitations before integration
+
+A target project must choose only one admin recipe. Apply recipe files only after reading the associated skill, README, installed framework documentation, and target conventions.
 
 ## Customize Per Project
 
