@@ -51,6 +51,8 @@ Use for shared serverless state, expensive reusable results, rate limiting, or c
 
 Read `node_modules/next/dist/docs/` for the installed version before selecting directives or APIs. Document how rendering, request data, tags/keys, TTLs, and mutation invalidation interact in that version.
 
+For page HTML and public content, use build-time SSG plus explicit path/tag invalidation from the owned mutation that changed the source data. Do not use time-based ISR when application API routes own all writes; only consider it for data changed outside an owned write path, and document that exception. Keep timer-based expiry available for browser and Redis data caches where it is useful, but do not let a page serve stale content because an owned mutation omitted its invalidation plan.
+
 ## 3. Design the Loading Experience
 
 1. Render a stable shell immediately.

@@ -12,11 +12,11 @@ The target must be an existing directory with a valid `package.json`. If `packag
 
 The installer adds:
 
-- `AGENTS.md` from `presets/nextjs-fullstack/AGENTS.md`
+- the `project-rules` skill from `presets/nextjs-fullstack/SKILL.md`
 - the minimal-white design contract under `.agents/web-framework/design-system.md`
 - each bundled skill under `.agents/skills/`
 
-It refuses to overwrite an existing `AGENTS.md` or a bundled skill with the same name. Review the collision and merge manually, or deliberately replace only managed paths:
+It refuses to overwrite an existing `project-rules` skill or a bundled skill with the same name. Review the collision and merge manually, or deliberately replace only managed paths:
 
 ```bash
 pnpm run apply:preset -- ../path-to-app --force
@@ -49,7 +49,7 @@ The preset contains opinionated defaults, not facts about every application. Aft
 - rate-limit budgets, trusted client-IP headers, and outage policy
 - test and lint commands that actually exist
 
-Keep exceptions close to the relevant directory in a more specific `AGENTS.md` when only part of the application needs them.
+Keep exceptions in a separate, narrowly described project skill when only part of the application needs them.
 
 ## Record the Security Boundaries
 
@@ -78,4 +78,4 @@ When a repeated task needs more guidance:
 
 ## Updating an Installed Project
 
-Reapply with `--force` only if the target's copies are intentionally disposable. If a target project customized its `AGENTS.md` or bundled skills, compare and merge updates manually so local rules are preserved.
+Reapply with `--force` only if the target's copies are intentionally disposable. If a target project customized its `project-rules` or bundled skills, compare and merge updates manually so local rules are preserved.

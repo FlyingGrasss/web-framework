@@ -6,8 +6,10 @@ This is the canonical entrypoint when a user points an AI agent at this reposito
 
 Use this repository as a maintained foundation, not as a project to copy wholesale.
 
+If you can provide one entrypoint to an agent, provide this file together with access to the repository or its GitHub mirror. `GUIDE.md` routes the agent to the preset and focused skills; its contents alone are not a flattened copy of every rule.
+
 1. Identify the actual target project separately from this repository.
-2. Read the target's `AGENTS.md`, package manifest, lockfile, structure, and relevant tests.
+2. Read the target's skills (`skills/`, `.agents/skills/`), package manifest, lockfile, structure, and relevant tests.
 3. For Next.js work, read the relevant target-local guides under `node_modules/next/dist/docs/` before choosing APIs.
 4. Plan proportionally before non-trivial implementation.
 5. Apply broad rules, load only relevant skills, reuse maintained components, and adapt recipes after reviewing their limitations.
@@ -42,7 +44,7 @@ pnpm run apply:preset -- ../path-to-target
 
 This installs:
 
-- the Next.js full-stack `AGENTS.md`
+- the Next.js full-stack `project-rules` skill
 - the concrete minimal-white design contract
 - all project-local skills
 
@@ -56,7 +58,7 @@ It does not install dependencies or recipe code. It refuses managed-path collisi
 4. Apply the policy layer.
 5. Read `.agents/skills/delivery-planning/SKILL.md` and create a risk-sized implementation plan.
 6. Select one UI foundation and one administration-auth mode.
-7. Define data ownership, cache policy, API boundaries, telemetry, and validation before feature implementation.
+7. Define route rendering (SSG with on-demand invalidation, dynamic, or client enhancement), data ownership, cache policy, API boundaries, telemetry, and validation before feature implementation.
 8. Reuse registry source and recipes selectively.
 
 Do not begin by generating an entire application from a vague prompt.
@@ -160,6 +162,7 @@ Before finishing a target-project task, confirm:
 - the plan matched the task's risk
 - installed-version documentation was consulted where required
 - authentication and authorization are enforced at real boundaries
+- public routes default to SSG with on-demand invalidation where their output permits it, with dynamic exceptions documented
 - caches have scope, TTL, invalidation, and privacy classification
 - UI uses the maintained visual contract and complete state model
 - analytics contains no unreviewed PII or free-form payloads

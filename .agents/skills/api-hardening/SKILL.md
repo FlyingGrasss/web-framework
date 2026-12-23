@@ -42,6 +42,8 @@ Change the order only when the threat model or operation cost justifies it.
 
 Rate limiting supplements authentication and authorization; it replaces neither.
 
+When a mutation changes data used by a statically generated public route, its success path must also execute the route/tag invalidation plan after the database commit. Include the affected detail page, parent listings, metadata, sitemap/feed output, redirects, and structured data. Do not rely on a time-based page revalidation window to repair an omitted invalidation.
+
 ## 4. Make Side Effects Idempotent
 
 Model retries as `received -> validated -> atomically claimed -> applied -> completed`.

@@ -1,3 +1,8 @@
+---
+name: project-rules
+description: "Always-applicable project rules for a Next.js full-stack app: stack verification, architecture, data, caching, security, UI, verification and Git. Read before any change in this repository."
+---
+
 # Project Rules
 
 ## Instruction Priority
@@ -48,6 +53,18 @@ Use `pnpm` exclusively. Never use `npm`, `yarn`, or their lockfiles.
 - Keep domain logic separate from transport concerns so it can be tested without Next.js request objects.
 - Use route handlers or server actions according to the installed Next.js guidance and the interaction's needs; do not select one by habit.
 - Avoid accidental request waterfalls. Start independent work concurrently and stream boundaries when supported by the installed framework.
+
+### Rendering and Static Generation
+
+- Treat route rendering as an explicit product and performance decision. For every public route, start by asking whether the same HTML can be served to every viewer from public data. If it can, prerender the route at build time and keep it statically rendered; do not make it request-time rendered by default.
+- Public marketing, landing, about, documentation, legal, published article, catalog, and listing pages should normally be SSG. Their meaningful content and metadata should be present in the generated HTML; client components may enhance isolated interactions after hydration.
+- A dynamic path segment does not automatically require request-time rendering. For finite or discoverable public params, use the installed Next.js convention for generating static params and decide deliberately how unknown params are handled. Do not leave known public paths to first-request generation accidentally.
+- When an owned API route or server action changes Supabase data, keep affected public pages statically rendered and trigger explicit on-demand revalidation after the database commit succeeds. Publishing, unpublishing, edits, slug changes, and related metadata changes must invalidate the affected page and its listings, metadata, sitemap, feed, redirects, and structured data together.
+- Do not use time-based ISR or stale page regeneration as the normal freshness model. The only permitted exception is data changed outside an owned API/write path; with Supabase as the single source of truth and application writes going through owned boundaries, this should be rare and explicitly justified.
+- Audit every route and parent layout for request-time behavior before accepting a dynamic result. Request cookies, headers, request-derived query state, uncached or `no-store` data, zero revalidation, viewer-specific authorization, and live or per-request values are common causes. Follow the installed Next.js documentation for the exact behavior of these APIs.
+- If only one section needs a browser interaction, isolate it so the public route remains static. Do not make the whole page dynamic because of a small interactive island.
+- Reserve dynamic rendering for shared paths whose output differs by viewer, such as `/profile`, and for low-traffic private or operational surfaces, such as `/admin`, plus genuinely live or request-specific data. For shared per-viewer routes, use a near-identical stable skeleton and cache safe viewer-scoped data in the browser and Redis with owner/tenant keys; never cache authorization decisions or sensitive personal data as shared state.
+- Do not use static generation or `noindex` as an authorization boundary. Do not confuse SSG with a static export. Choose the deployment mode separately and verify a static export against the installed Next.js documentation.
 
 ## Database and ORM: Prisma v7 with Supabase PostgreSQL
 

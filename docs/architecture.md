@@ -14,7 +14,7 @@ flowchart TD
     R --> Recipes[Optional recipes]
     UI --> Show[Runnable showcase]
     Recipes --> Show
-    P --> A[Target AGENTS.md and design contract]
+    P --> A[Target project-rules skill and design contract]
     S --> N[Next.js feature]
     S --> U[UI feature]
     S --> C[Cache design]
@@ -31,7 +31,7 @@ This avoids freezing a generated application at one framework version. The targe
 
 ## Rules Versus Skills
 
-Broad constraints belong in `presets/nextjs-fullstack/AGENTS.md` because they should influence every task. Detailed procedures belong in focused skills because loading every workflow on every request wastes context and makes instructions harder to follow.
+Broad constraints belong in `presets/nextjs-fullstack/SKILL.md` because they should influence every task. Detailed procedures belong in focused skills because loading every workflow on every request wastes context and makes instructions harder to follow.
 
 A rule should be:
 
@@ -60,6 +60,32 @@ A literal “always cache everything” policy creates security, consistency, an
 | Credentials, tokens, secrets | Never | Never | Avoid; use the platform's secret store |
 
 Every cache design must specify ownership, scope, TTL, invalidation, and outage behavior.
+
+## Render Public Pages Statically by Default
+
+Static generation is a route contract, not an implementation detail. A public page that is identical for every viewer should normally be generated before the request arrives. That improves first response time, makes the content available in the initial HTML for crawlers and link previews, and removes repeated server work from ordinary visits.
+
+Use the least dynamic rendering mode that matches the product:
+
+| Page behavior | Default | Update model |
+| --- | --- | --- |
+| Public content known at build time | SSG | Rebuild when source content changes |
+| Public content changed by an owned API route | SSG with explicit on-demand invalidation | The mutation revalidates the changed page and related outputs after commit |
+| Shared path with different data per viewer, such as `/profile` | Dynamic rendering | Use a stable skeleton and owner-scoped browser and Redis caches for safe data |
+| Low-traffic private or operational route, such as `/admin` | Dynamic rendering | Resolve from the current authenticated request |
+| Static page with a small interactive area | SSG plus isolated client subtree | Update only the dependent area |
+
+For a dynamic public path with a finite set of records, the reliable static pattern is: generate every approved/public param during the build, reject unknown params deliberately, and keep viewer-specific behavior in a client subtree or client API call. A public application form can therefore be fully static while profile autofill and duplicate-submission checks load after authentication.
+
+For every owned mutation, create the invalidation plan beside the write. After the database commit, invalidate the old and new route identities when a slug changes, the detail page, parent listings, child pages, forms and checkout pages that read the record, data tags, metadata, and sitemap/feed output. Path invalidation refreshes rendered routes; tag invalidation refreshes the data shared by those routes.
+
+For a shared per-viewer route such as `/profile`, render the same layout-matched skeleton while the session and query load, key client queries by the owner ID, authenticate the server API, and use an owner-scoped Redis key for a safe projection. Browser persistence is limited to non-sensitive display hints. Do not copy a cache payload that contains decrypted personal or health data into browser storage or shared Redis.
+
+Audit the full route tree before choosing dynamic rendering. `cookies`, `headers`, request-derived search state, uncached data, `no-store`, zero revalidation, and viewer-specific authorization commonly opt a page into request-time work. A dynamic child or parent layout can affect the result for the route, so inspect layouts, metadata, and shared data helpers as well as the page itself.
+
+Dynamic path names do not make a page dynamic by themselves. For public routes with a finite or discoverable set of params, generate those params during the build using the installed Next.js convention. If an owned API creates a new public path after the build, trigger a rebuild/static-generation workflow or document an explicitly approved alternative; do not silently rely on first-request generation. Avoid blindly prebuilding an unbounded route space.
+
+Do not use time-based ISR when the application owns the data mutations. The only possible exception is data changed outside an owned API/write path, which must be documented. Do not use static generation as a security control. Authenticated dashboards, account pages, editor surfaces, transactions, and genuinely live views should remain request-specific when their correctness depends on the current viewer or request. Also distinguish SSG from a static export: the latter is a deployment mode with additional constraints.
 
 ### Browser persistence gate
 

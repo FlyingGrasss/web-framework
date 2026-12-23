@@ -15,7 +15,7 @@ function fail(message) {
 function printUsage() {
   console.log(`Usage: pnpm run apply:preset -- <target-project> [--force]
 
-Copies the Next.js AGENTS.md preset, design reference, and bundled project
+Copies the Next.js project-rules skill, design reference, and bundled project
 skills into an existing pnpm project. Existing managed paths are preserved
 unless --force is provided. Unrelated skills are never removed.`);
 }
@@ -97,8 +97,8 @@ async function main() {
   const artifacts = [
     {
       label: "project rules",
-      source: path.join(repositoryRoot, "presets", "nextjs-fullstack", "AGENTS.md"),
-      destination: path.join(targetRoot, "AGENTS.md"),
+      source: path.join(repositoryRoot, "presets", "nextjs-fullstack", "SKILL.md"),
+      destination: path.join(targetRoot, ".agents", "skills", "project-rules", "SKILL.md"),
     },
     {
       label: "minimal-white design reference",

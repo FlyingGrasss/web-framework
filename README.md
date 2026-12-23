@@ -130,7 +130,7 @@ Tests cover installer safety, skill metadata, registry/recipe integrity, secret 
 ├── registry/registry.json       # shadcn-compatible component mapping
 ├── schemas/                     # Recipe metadata contract
 ├── tools/                       # Installer and integrity tests
-├── AGENTS.md                    # Rules for maintaining this repository
+├── skills/                      # Rules for maintaining this repository
 └── GUIDE.md                     # Canonical external agent entrypoint
 ```
 

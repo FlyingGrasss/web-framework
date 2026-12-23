@@ -45,7 +45,11 @@ test("installs rules and all bundled skills", async (context) => {
   context.after(() => rm(target, { recursive: true, force: true }));
 
   const { stdout } = await runInstaller(target);
-  const rules = await readFile(path.join(target, "AGENTS.md"), "utf8");
+  const rules = await readFile(
+    path.join(target, ".agents", "skills", "project-rules", "SKILL.md"),
+    "utf8",
+  );
+  assert.ok(!(await readdir(target)).includes("AGENTS.md"));
   const cacheSkill = await readFile(
     path.join(target, ".agents", "skills", "cache-design", "SKILL.md"),
     "utf8",
@@ -64,14 +68,16 @@ test("installs rules and all bundled skills", async (context) => {
 test("preserves existing managed paths without force", async (context) => {
   const target = await createTarget();
   context.after(() => rm(target, { recursive: true, force: true }));
-  await writeFile(path.join(target, "AGENTS.md"), "keep me\n", "utf8");
+  const rulesPath = path.join(target, ".agents", "skills", "project-rules", "SKILL.md");
+  await mkdir(path.dirname(rulesPath), { recursive: true });
+  await writeFile(rulesPath, "keep me\n", "utf8");
 
   await assert.rejects(runInstaller(target), (error) => {
     assert.match(error.stderr, /Refusing to overwrite existing managed paths/);
     return true;
   });
 
-  assert.equal(await readFile(path.join(target, "AGENTS.md"), "utf8"), "keep me\n");
+  assert.equal(await readFile(rulesPath, "utf8"), "keep me\n");
 });
 
 test("force replaces managed skills but preserves unrelated skills", async (context) => {

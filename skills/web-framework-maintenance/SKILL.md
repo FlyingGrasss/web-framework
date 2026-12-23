@@ -1,3 +1,8 @@
+---
+name: web-framework-maintenance
+description: "Rules for maintaining the web-framework repository itself: sources of truth, authoring rules and validation."
+---
+
 # Web Framework Repository Rules
 
 ## Purpose
@@ -11,7 +16,7 @@ Use `pnpm` exclusively. Never use `npm` or `yarn`.
 ## Sources of Truth
 
 - `GUIDE.md` is the canonical entrypoint for agents using this repository as an external foundation.
-- `presets/nextjs-fullstack/AGENTS.md` is the installable project-rules preset.
+- `presets/nextjs-fullstack/SKILL.md` is the installable `project-rules` skill. Never add an `AGENTS.md` or `CLAUDE.md`.
 - `.agents/skills/*/SKILL.md` contains focused workflows loaded on demand.
 - `docs/` explains architectural decisions, planning, design, and adoption.
 - `packages/ui/src/` is the source of truth for original reusable components.
@@ -43,5 +48,3 @@ pnpm typecheck
 ```
 
 Use `pnpm check` when both repository integrity and showcase TypeScript need verification.
-
-Do not run Git commands unless the user explicitly requests them.
