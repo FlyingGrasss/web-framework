@@ -205,4 +205,12 @@ Keep verification proportional to the change.
 
 ## Git
 
-Do not run Git commands unless the user explicitly asks. The user manages commits, pushes, and deploy-triggering changes through GitHub Desktop.
+Commit and push finished work without waiting to be asked, unless the user says not to.
+
+- Make one small, coherent commit per finished item, after its relevant check passes. Never push failing work.
+- Inspect `git status` and the diff first. Stage only the intended files and preserve unrelated changes.
+- Never commit secrets, `.env` files, or build output.
+- Use the repository's configured author identity and a concise commit message.
+- Push to the current branch's existing upstream. Never force-push or rewrite shared history.
+- Deploy through the connected Git integration, not from a local folder, and confirm that any deployment triggered by the push succeeded.
+- Ask before pushing to a new destination, running a destructive migration, or doing anything else that is hard to undo.
